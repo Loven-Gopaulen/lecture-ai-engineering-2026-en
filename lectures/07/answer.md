@@ -4,25 +4,100 @@
 
 <!-- Leave unfinished steps blank. Omit account IDs, emails, tokens, passwords and public app URLs. The STS ARN includes your email. Copy plan excerpts using the redacted command from STEP 3 item 5. -->
 
-Paste the filtered plan from STEP 3 item 5.
+### STEP 3 — Terraform plan
 
-- STEP 3 final plan line
-- STEP 3 block from `# aws_lambda_function.chat will be created` through the closing brace
+- STEP 3 final plan line:
+Plan: 36 to add, 0 to change, 0 to destroy.
 
-```text
+STEP 3 block from # aws_lambda_function.chat will be created through the closing brace:
+# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "REDACTED"
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
-```
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
 
-- STEP 4 final apply line
-- STEP 4 `cloudfront_distribution_id`
-- STEP 5 unauthenticated API result (first curl line)
-- STEP 5 Lambda logs (filtered using the command in the exercise)
+      + ephemeral_storage (known after apply)
 
-```text
+      + logging_config (known after apply)
 
-```
+      + tracing_config (known after apply)
+    }
 
-- Observations and questions
+STEP 4 final apply line:
+Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+
+STEP 4 cloudfront_distribution_id:
+<REDACTED>
+
+
+STEP 5 unauthenticated API result:
+HTTP/2 401
+{"message":"Unauthorized"}
+
+STEP 5 Lambda logs:
+Using model: us.amazon.nova-lite-v1:0
+
+Bedrock response usage:
+inputTokens: 5
+outputTokens: 346
+totalTokens: 351
+
+REPORT:
+Duration: 7091.56 ms
+Billed Duration: 7440 ms
+Memory Size: 128 MB
+Max Memory Used: 92 MB
+Init Duration: 347.93 ms
+
+Observations and questions:
+
+    The Terraform plan showed 36 resources to be added, with no changes or destructions.
+    The Lambda function was configured with the python3.14 runtime.
+    The Lambda function used the model us.amazon.nova-lite-v1:0.
+    The Lambda timeout was 30 seconds and the configured memory was 128 MB.
+    The deployment completed successfully with 36 resources added.
+    The CloudFront application loaded successfully.
+    Sign-in was completed using the invited course account.
+    A signed-in browser request returned an answer.
+    An unauthenticated API request returned HTTP 401 Unauthorized.
+    API Gateway rejected the unauthenticated request before Lambda execution.
+    The Lambda logs confirmed model usage, Bedrock token usage, execution time, and memory usage.
+    Account IDs, email addresses, passwords, tokens, public application URLs, and other private deployment identifiers were omitted.
 
 ## Homework
 
