@@ -251,8 +251,8 @@ Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
 
 ## Cleanup
 
-<!-- Complete and push when done with AWS. If continuing beyond the deadline, record the planned cleanup date and update this section afterward. -->
-
-- Cleanup status (done / scheduled, with date)
-- Final `terraform destroy` line
-- Final state bucket deletion line (redact the account ID)
+- Cleanup status: done.
+- Terraform state reported no managed resources.
+- State bucket deletion: completed successfully; bucket name and account ID omitted.
+- The application resources were destroyed before the state bucket was deleted.
+- Advanced 1 was not completed, so no Gemini secret was created.
