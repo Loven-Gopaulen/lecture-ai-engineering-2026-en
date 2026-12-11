@@ -10,7 +10,7 @@
 
 <!-- Complete one level. -->
 
-- Level (Basic / Implementation / Advanced):
-- What you did:
-- Results:
-- Notes or questions:
+- Level (Basic / Implementation / Advanced): Implementation
+- What you did: Added a gate rule that extracts cited lecture/page pairs, including comma-separated page lists, and checks that every cited page was retrieved. Added its display name and regression tests.
+- Results: The p.52 retrieved example returned `True`, the p.99 missing-page example returned `False`, and all 31 tests passed in Stage 0. The full regression gate did not complete (terminated with exit code 143).
+- Notes or questions: Stage 1 regression cases remain unverified because the quality-gate command terminated before reporting results.

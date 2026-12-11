@@ -31,6 +31,15 @@ def test_citation_rule():
     assert not gate.check_answer("Lecture 3 · translated PDF, p. 12", searched, [], 2, pages)["expected_lecture"]
 
 
+def test_cited_pages_must_have_been_retrieved():
+    check = gate.check_answer
+    args = (["search_materials"], [], 2)
+    assert check("Lecture 2 · PDF p.52", *args, {(2, 52)})["cited_pages_retrieved"]
+    assert not check("Lecture 2 · PDF p.99", *args, {(2, 52)})["cited_pages_retrieved"]
+    assert check("Lecture 2 · PDF p.51, p.52", *args, {(2, 51), (2, 52)})["cited_pages_retrieved"]
+    assert not check("Lecture 2 · PDF p.51, p.52", *args, {(2, 51)})["cited_pages_retrieved"]
+
+
 def test_case_passes_with_citation(monkeypatch):
     monkeypatch.setattr("app.retrieval.search", lambda *args, **kwargs: [HIT])
     r = gate.run_case(agent_module.agent, CASE, fake_model("Freeze the base weights and train the update. (Lecture 2 · translated PDF, p. 52)"))
